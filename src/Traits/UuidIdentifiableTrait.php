@@ -14,7 +14,7 @@ trait UuidIdentifiableTrait // @phpstan-ignore-line
     #[ORM\Column(type: UuidType::NAME, unique: true)]
     #[ORM\GeneratedValue(strategy: 'CUSTOM')]
     #[ORM\CustomIdGenerator(class: 'doctrine.uuid_generator')]
-    private ?Uuid $id = null;
+    protected ?Uuid $id = null;
 
     public function getId(): ?Uuid
     {

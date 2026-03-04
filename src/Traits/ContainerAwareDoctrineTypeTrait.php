@@ -8,7 +8,7 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 
 trait ContainerAwareDoctrineTypeTrait
 {
-    private ContainerInterface $container;
+    protected ContainerInterface $container;
 
     public function setContainer(ContainerInterface $container): self
     {

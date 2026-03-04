@@ -10,7 +10,7 @@ use Doctrine\ORM\Mapping as ORM;
 trait CreatableTimestampTrait
 {
     #[ORM\Column(type: 'datetime')]
-    private ?\DateTimeInterface $createdAt = null;
+    protected ?\DateTimeInterface $createdAt = null;
 
     public function setCreatedAt(\DateTimeInterface $dateTime): CreateTimestampInterface
     {

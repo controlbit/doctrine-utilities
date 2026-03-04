@@ -10,7 +10,7 @@ use Doctrine\ORM\Mapping as ORM;
 trait UpdatableTimestampTrait
 {
     #[ORM\Column(type: 'datetime', nullable: true)]
-    private ?\DateTimeInterface $updatedAt = null;
+    protected ?\DateTimeInterface $updatedAt = null;
 
     public function setUpdatedAt(\DateTimeInterface $dateTime): UpdateTimestampInterface
     {
