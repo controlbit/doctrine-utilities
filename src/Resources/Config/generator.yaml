@@ -1,0 +1,11 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        public: true
+
+    doctrine_utils.uuid_generator:
+        class: ControlBit\DoctrineUtils\Service\UuidGenerator
+        decorates: doctrine.uuid_generator
+        arguments:
+            - '@.inner'

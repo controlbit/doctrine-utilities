@@ -4,15 +4,16 @@ declare(strict_types=1);
 
 namespace ControlBit\DoctrineUtils;
 
-use ControlBit\DoctrineUtils\Contract\ContainerAwareDoctrineTypeInterface;
 use ControlBit\DoctrineUtils\DependencyInjection\Extension;
-use ControlBit\DoctrineUtils\Types\CurrencyType;
-use ControlBit\DoctrineUtils\Types\EntityType;
-use Doctrine\DBAL\Exception;
-use Doctrine\DBAL\Types\Type;
+use Doctrine\Bundle\DoctrineBundle\DoctrineBundle;
+use Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator;
+use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\ExtensionInterface;
+use Symfony\Component\DependencyInjection\Extension\PrependExtensionInterface;
+use Symfony\Component\DependencyInjection\Kernel\RequiredBundle;
 use Symfony\Component\HttpKernel\Bundle\Bundle;
 
+#[RequiredBundle(DoctrineBundle::class)]
 class DoctrineUtils extends Bundle
 {
     public function getNamespace(): string
@@ -24,27 +25,4 @@ class DoctrineUtils extends Bundle
     {
         return new Extension();
     }
-
-    public function boot()
-    {
-        $this->addDoctrineType(EntityType::class);
-        $this->addDoctrineType(CurrencyType::class);
-    }
-
-    /**
-     * @param  class-string<ContainerAwareDoctrineTypeInterface>  $typeClass
-     */
-    private function addDoctrineType(string $typeClass): void
-    {
-        $name = (new $typeClass())->getName();
-
-        if (!Type::hasType($name)) {
-            Type::addType($name, $typeClass);
-        }
-
-        /** @var ContainerAwareDoctrineTypeInterface $type */
-        $type = Type::getType($name);
-        $type->setContainer($this->container); // @phpstan-ignore-line
-    }
-
 }

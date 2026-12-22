@@ -7,9 +7,9 @@ namespace ControlBit\DoctrineUtils\Traits;
 use ControlBit\DoctrineUtils\Contract\UpdateTimestampInterface;
 use Doctrine\ORM\Mapping as ORM;
 
-trait UpdatableTimestampTrait
+trait UpdatableTimestampTrait // @phpstan-ignore trait.unused
 {
-    #[ORM\Column(type: 'datetime', nullable: true)]
+    #[ORM\Column(type: 'datetime_immutable', nullable: true)]
     protected ?\DateTimeInterface $updatedAt = null;
 
     public function setUpdatedAt(\DateTimeInterface $dateTime): UpdateTimestampInterface

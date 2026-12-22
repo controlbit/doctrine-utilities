@@ -29,6 +29,7 @@ $commands = [
     [
         'command' => 'doctrine:schema:create',
         '--env'   => 'test',
+        '-vvv' => null,
     ],
     [
         'command'          => 'doctrine:fixtures:load',

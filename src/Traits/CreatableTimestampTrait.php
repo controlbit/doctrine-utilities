@@ -7,9 +7,9 @@ namespace ControlBit\DoctrineUtils\Traits;
 use ControlBit\DoctrineUtils\Contract\CreateTimestampInterface;
 use Doctrine\ORM\Mapping as ORM;
 
-trait CreatableTimestampTrait
+trait CreatableTimestampTrait // @phpstan-ignore trait.unused
 {
-    #[ORM\Column(type: 'datetime')]
+    #[ORM\Column(type: 'datetime_immutable')]
     protected ?\DateTimeInterface $createdAt = null;
 
     public function setCreatedAt(\DateTimeInterface $dateTime): CreateTimestampInterface

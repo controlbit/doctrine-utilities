@@ -1,0 +1,10 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        public: true
+
+    ControlBit\DoctrineUtils\Service\TypedRepositoryFactory: ~
+
+    ControlBit\DoctrineUtils\Contract\TypedRepositoryFactoryInterface:
+        alias: ControlBit\DoctrineUtils\Service\TypedRepositoryFactory

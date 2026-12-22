@@ -12,15 +12,18 @@ class Configuration implements ConfigurationInterface
     {
         $treeBuilder = new TreeBuilder('doctrine_utils');
 
-        /**
-         * @phpstan-ignore-next-line
-         */
         $treeBuilder
             ->getRootNode()
                 ->children()
                     ->booleanNode('enabled')
                         ->info('Setting bundle OFF. Probably for debugging purposes.')
                         ->defaultTrue()
+                    ->end()
+                    ->arrayNode('connections')
+                        ->scalarPrototype()
+                        ->end()
+                        ->info('A connection name (default is used if not specified.')
+                        ->defaultValue(['default'])
                     ->end()
                 ->end()
             ->end()

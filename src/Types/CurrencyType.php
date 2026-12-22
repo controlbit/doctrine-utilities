@@ -3,18 +3,18 @@ declare(strict_types=1);
 
 namespace ControlBit\DoctrineUtils\Types;
 
-use ControlBit\DoctrineUtils\Contract\ContainerAwareDoctrineTypeInterface;
+use ControlBit\DoctrineUtils\Contract\DoctrineTypeInterface;
 use ControlBit\DoctrineUtils\Exception\RuntimeException;
-use ControlBit\DoctrineUtils\Traits\ContainerAwareDoctrineTypeTrait;
+use ControlBit\DoctrineUtils\Traits\DoctrineTypeTrait;
 use ControlBit\DoctrineUtils\ValueObject\Currency;
 use Doctrine\DBAL\Types\Type;
 use Doctrine\DBAL\Platforms\AbstractPlatform;
 
-final class CurrencyType extends Type implements ContainerAwareDoctrineTypeInterface
+final class CurrencyType extends Type implements DoctrineTypeInterface
 {
-    use ContainerAwareDoctrineTypeTrait;
+    use DoctrineTypeTrait;
 
-    public const  NAME = 'currency';
+    public const string NAME = 'currency';
 
     /**
      * @codeCoverageIgnore
@@ -28,7 +28,7 @@ final class CurrencyType extends Type implements ContainerAwareDoctrineTypeInter
     /**
      * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
-    public function convertToPHPValue($value, AbstractPlatform $platform)
+    public function convertToPHPValue($value, AbstractPlatform $platform): mixed
     {
         if (null === $value) {
             return null;
@@ -44,7 +44,7 @@ final class CurrencyType extends Type implements ContainerAwareDoctrineTypeInter
     /**
      * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
-    public function convertToDatabaseValue($value, AbstractPlatform $platform)
+    public function convertToDatabaseValue($value, AbstractPlatform $platform): mixed
     {
         if (!$value instanceof Currency) {
             throw new RuntimeException(

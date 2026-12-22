@@ -3,20 +3,30 @@ declare(strict_types=1);
 
 namespace ControlBit\DoctrineUtils\Types;
 
-use ControlBit\DoctrineUtils\Contract\ContainerAwareDoctrineTypeInterface;
+use ControlBit\DoctrineUtils\Contract\DoctrineTypeInterface;
 use ControlBit\DoctrineUtils\Exception\RuntimeException;
-use ControlBit\DoctrineUtils\Traits\ContainerAwareDoctrineTypeTrait;
+use ControlBit\DoctrineUtils\Traits\DoctrineTypeTrait;
 use Doctrine\Bundle\DoctrineBundle\Registry;
 use Doctrine\DBAL\Types\Type;
 use Doctrine\DBAL\Platforms\AbstractPlatform;
 use Doctrine\ORM\EntityManagerInterface;
+use Psr\Container\ContainerInterface;
 
-final class EntityType extends Type implements ContainerAwareDoctrineTypeInterface
+final class EntityType extends Type implements DoctrineTypeInterface
 {
-    use ContainerAwareDoctrineTypeTrait;
+    use DoctrineTypeTrait;
 
-    public const  NAME      = 'entity';
-    private const SEPARATOR = '::';
+    public const  string NAME      = 'entity';
+    private const string SEPARATOR = '::';
+
+    public function __construct(private readonly ContainerInterface $container)
+    {
+    }
+
+    public function getMappedDatabaseTypes(AbstractPlatform $platform): array
+    {
+        return parent::getMappedDatabaseTypes($platform);
+    }
 
     /**
      * @codeCoverageIgnore
@@ -32,7 +42,7 @@ final class EntityType extends Type implements ContainerAwareDoctrineTypeInterfa
      *
      * @param  string  $value
      */
-    public function convertToPHPValue($value, AbstractPlatform $platform)
+    public function convertToPHPValue($value, AbstractPlatform $platform): mixed
     {
         if (!\str_contains($value, self::SEPARATOR)) {
             throw new RuntimeException(
@@ -60,7 +70,7 @@ final class EntityType extends Type implements ContainerAwareDoctrineTypeInterfa
     /**
      * @SuppressWarnings(PHPMD.UnusedFormalParameter)
     */
-    public function convertToDatabaseValue($value, AbstractPlatform $platform)
+    public function convertToDatabaseValue($value, AbstractPlatform $platform): mixed
     {
         if (!\is_object($value)) {
             throw new RuntimeException('Provided value for DBAl conversion for type Entity is not object');

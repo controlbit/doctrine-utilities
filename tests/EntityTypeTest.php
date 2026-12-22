@@ -27,7 +27,7 @@ final class EntityTypeTest extends KernelTestCase
 
     public function testEntityTypeName(): void
     {
-        self::assertEquals('entity', (new EntityType())->getName());
+        self::assertEquals('entity', new EntityType(self::getContainer())->getName());
     }
 
     #[DataProvider('convertToPHPValueDataProvider')]
@@ -37,7 +37,7 @@ final class EntityTypeTest extends KernelTestCase
 
         $this->expectException(RuntimeException::class);
 
-        (new EntityType())->convertToPHPValue($value, $platform);
+        new EntityType(self::getContainer())->convertToPHPValue($value, $platform);
     }
 
     /**

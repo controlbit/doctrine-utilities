@@ -13,7 +13,7 @@ final class WithTypeEntity implements UuidIdentifiableInterface
 {
     use UuidIdentifiableTrait;
 
-    #[ORM\Column(type: 'entity')]
+    #[ORM\Column(type: 'entity', length: 255)]
     public object $entity;
 
     public function __construct(string $uuid, object $entity)

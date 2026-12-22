@@ -14,7 +14,7 @@ final class WithCurrencyEntity implements UuidIdentifiableInterface
 {
     use UuidIdentifiableTrait;
 
-    #[ORM\Column(type: 'currency')]
+    #[ORM\Column(type: 'currency', length: 255)]
     public Currency $currency;
 
     public function __construct(string $uuid, Currency $currency)

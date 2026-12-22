@@ -1,4 +1,4 @@
-FROM php:8.3-cli-bullseye AS base
+FROM php:8.4.29-cli-trixie AS base
 
 # SYS: Install required packages
 RUN apt-get update
@@ -14,16 +14,19 @@ RUN apt-get install --no-install-recommends -y \
       nano \
       zip \
       libzip-dev \
-      libxml2-dev
+      libxml2-dev \
+      libicu-dev
+
 
 COPY files/bin                    /usr/local/bin/
 
 # PHP Extensions, via docker-php-ext-install and PECL :)
+RUN docker-php-ext-configure intl
+RUN docker-php-ext-install -j"$(nproc)" intl
 RUN docker-php-ext-install ctype
 RUN docker-php-ext-install xml
 RUN docker-php-ext-install zip
 RUN docker-php-ext-install pdo_mysql
-RUN docker-php-ext-install intl
 RUN php-ext-enable pdo_mysql
 
 # Install composer
