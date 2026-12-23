@@ -82,7 +82,8 @@ final class Extension extends SymfonyExtension
                     $definition->setArgument('$container', new Reference('service_container'));
                 }
 
-                $container->setDefinition('controlbit.doctrine_utilities.type.'.$typeClass::NAME, $definition);
+                $serviceId = 'controlbit.doctrine_utilities.type.'.$typeClass::NAME.'.'.$connection;
+                $container->setDefinition($serviceId, $definition);
             }
         }
     }
